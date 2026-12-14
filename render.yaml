@@ -1,0 +1,23 @@
+# Render blueprint for the SkillLoop API (server/ folder).
+# In Render: New > Blueprint > pick this repository. Then fill in the values marked sync: false.
+services:
+  - type: web
+    name: skillloop-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # paste your MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true # Render creates a long random secret
+      - key: CLIENT_ORIGIN
+        sync: false # your Vercel URL, e.g. https://skillloop.vercel.app
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: WELCOME_GRANT_CREDITS
+        value: '60'
